@@ -1,0 +1,50 @@
+# ====================================================================
+# GITIGNORE PARA PROYECTO DE DETECCIÓN DE ANOMALÍAS VEHICULARES
+# ====================================================================
+
+# --- Archivos de Datos Masivos (Kaggle / Salidas) ---
+# Bloquea el dataset original y cualquier exportación intermedia
+vehicle_data.csv
+*.csv
+!docs/*.csv
+
+# Exclusiones específicas de los scripts generados en el análisis
+anomaly_results.csv [cite: 101]
+feature_importance_all.csv [cite: 102]
+anomaly_results_critical.csv [cite: 198]
+anomaly_results_full.csv 
+vehicle_anomaly_summary_full.csv 
+
+# --- Modelos Serializados y Artefactos (Binarios Pesados) ---
+# Bloquea modelos entrenados que superen los límites de Git estándar
+*.pkl 
+*.joblib
+*.pth
+*.onnx
+
+# Especificados en el reporte de entrenamiento completo
+isolation_forest_model.pkl 
+scaler.pkl 
+
+# --- Entornos Virtuales y Configuración Local ---
+# Ignorar el entorno virtual local de desarrollo
+exl2/
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+
+# --- Caché de Python y Compilación ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Archivos de Sistema / IDEs ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
